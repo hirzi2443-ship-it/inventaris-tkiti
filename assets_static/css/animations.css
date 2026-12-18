@@ -1,0 +1,123 @@
+/* assets_static/css/animations.css */
+
+/* 1. Animasi Masuk (Fade In + Slide Up) */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-enter {
+    animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-delay-1 { animation-delay: 0.06s; }
+.animate-delay-2 { animation-delay: 0.12s; }
+.animate-delay-3 { animation-delay: 0.18s; }
+.animate-delay-4 { animation-delay: 0.24s; }
+
+/* 2. Transisi Hover Baris Tabel & Masuk Bertahap */
+tbody tr {
+    animation: fadeSlideUp 0.35s ease both;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+tbody tr:nth-child(1) { animation-delay: 0.03s; }
+tbody tr:nth-child(2) { animation-delay: 0.06s; }
+tbody tr:nth-child(3) { animation-delay: 0.09s; }
+tbody tr:nth-child(4) { animation-delay: 0.12s; }
+tbody tr:nth-child(5) { animation-delay: 0.15s; }
+tbody tr:nth-child(6) { animation-delay: 0.18s; }
+
+.table-hover tbody tr:hover {
+    background-color: rgba(13, 110, 253, 0.05) !important;
+    box-shadow: inset 4px 0 0 #0d6efd;
+}
+
+/* 3. Efek 3D Tilt Hover Kartu + Glossy Glare */
+.card-interactive {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.card-interactive.is-tilting {
+    transition: transform 0.08s ease-out, box-shadow 0.2s ease;
+    box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.15) !important;
+}
+.tilt-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+/* 4. Animasi Notifikasi Toast (CRUD) */
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(48px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+@keyframes toastTimer {
+    from { width: 100%; }
+    to   { width: 0%; }
+}
+.toast-animated {
+    animation: toastSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    overflow: hidden;
+}
+.toast-progress {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.7);
+    animation: toastTimer 4.5s linear forwards;
+}
+
+/* 5. Animasi Modal Pop-In */
+.modal.fade .modal-dialog {
+    transform: scale(0.92) translateY(-14px);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal.show .modal-dialog {
+    transform: scale(1) translateY(0);
+}
+
+/* 6. Live Pulse & Progress Bar (untuk Live Monitor) */
+@keyframes pulseRing {
+    0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(var(--pulse-rgb, 25, 135, 84), 0.65); }
+    70%  { transform: scale(1);    box-shadow: 0 0 0 9px rgba(var(--pulse-rgb, 25, 135, 84), 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(var(--pulse-rgb, 25, 135, 84), 0); }
+}
+.live-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulseRing 2s infinite;
+}
+.live-dot-success { background-color: #198754; --pulse-rgb: 25, 135, 84; }
+.live-dot-warning { background-color: #ffc107; --pulse-rgb: 255, 193, 7; }
+.live-dot-danger  { background-color: #dc3545; --pulse-rgb: 220, 53, 69; }
+
+.progress-bar-animated-width {
+    width: 0%;
+    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
